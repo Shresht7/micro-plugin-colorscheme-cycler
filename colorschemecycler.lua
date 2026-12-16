@@ -50,6 +50,49 @@ local function getColorSchemes()
     return schemes
 end
 
+--- Cycle the colorscheme by delta
+---@param delta integer
+local function cycle(delta)
+    delta = delta or 1
+
+    -- Get available schemes
+    local schemes = getColorSchemes()
+    if #schemes == 0 then
+        micro.InfoBar():Error("colorscheme-cycler: no colorscheme found")
+        return
+    end
+
+    -- Find current index
+    local current = config.GetGlobalOption("colorscheme")
+    local idx = nil
+    for i, name in ipairs(schemes) do
+        if name == current then
+            idx = i
+            break
+        end
+    end
+
+    -- Determine the next index based on delta
+    local nextIdx
+    if idx == nil then
+        -- If the active scheme isn't in the list, start at the first or last entry
+        nextIdx = (delta > 0) and 1 or #schemes
+    else
+        nextIdx = ((idx - 1 + delta) % #schemes) + 1
+    end
+
+    -- Set the new scheme
+    local target = schemes[nextIdx]
+    local err = config.SetGlobalOption("colorscheme", target)
+    if err ~= nil then
+        micro.InfoBar():Error("colorscheme-cycler: " .. tostring(err))
+        return
+    end
+
+    micro.InfoBar():Message(string.format("ColorScheme: %s (%d/%d)", target, nextIdx, #schemes))
+end
+
+
 -- ========
 -- COMMANDS
 -- ========
