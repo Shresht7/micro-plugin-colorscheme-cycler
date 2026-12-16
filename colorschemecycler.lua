@@ -97,18 +97,32 @@ end
 -- COMMANDS
 -- ========
 
---- Command to say hello
---- @param bp BufPane The current buffer pane
-local function helloCommand(bp)
-    micro.InfoBar():Message("Hello from Plugin")
+---@param bp BufPane
+local function cycleNext(bp)
+    cycle(1)
+end
+
+---@param bp BufPane
+local function cyclePrev(bp)
+    cycle(-1)
 end
 
 -- ====
 -- INIT
 -- ====
 
+function preinit()
+    -- Register Global Configuration Option
+    config.RegisterGlobalOption("colorscheme-cycler", "schemes", "*")
+end
+
 --- Plugin Initialization. Called after buffers are ready
 function init()
-    config.MakeCommand("hello", helloCommand, config.NoComplete)
-    config.TryBindKey("Ctrl-r", "lua:hello.helloCommand", true)
+    -- Register Commands
+    config.MakeCommand("colorscheme-cycle-next", cycleNext, config.NoComplete)
+    config.MakeCommand("colorscheme-cycle-prev", cyclePrev, config.NoComplete)
+
+    -- Default Keybindings (overwrite = false preserves any existing user bindings)
+    config.TryBindKey("Alt-=", "command:colorscheme-cycle-next", false)
+    config.TryBindKey("Alt--", "command:colorscheme-cycle-prev", false)
 end
