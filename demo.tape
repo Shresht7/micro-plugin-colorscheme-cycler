@@ -1,0 +1,94 @@
+Output demo.gif
+
+Require micro
+
+Set FontSize 14
+Set Width 1000
+Set Height 620
+Set Padding 16
+Set Framerate 24
+Set WindowBar Colorful
+
+# Enable 24-bit color so truecolor micro themes render accurately
+Env TERM "xterm-256color"
+Env COLORTERM "truecolor"
+
+# Launch micro off-camera so the GIF starts directly inside the editor
+Hide
+Type "micro colorschemecycler.lua"
+Enter
+Sleep 1.5s
+Show
+
+# Rebind next/prev to VHS-friendly Ctrl chords
+Ctrl+R
+Sleep 200ms
+Type@0ms "bind Ctrl-p command:colorscheme-cycle-next"
+Enter
+Sleep 200ms
+# Open and cancel command mode to clear "Bound..." infobar message
+Ctrl+R
+Sleep 100ms
+Escape
+Sleep 300ms
+Show
+
+# Pause on the starting theme
+Sleep 1s
+
+# Cycle forwards through several colorschemes
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+Ctrl+P
+Sleep 250ms
+
+# Clean exit off-camera
+Hide
+Ctrl+Q
+Sleep 200ms

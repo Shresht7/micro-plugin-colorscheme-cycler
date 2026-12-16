@@ -2,6 +2,8 @@
 
 A micro plugin to cycle through colorschemes
 
+![Demo GIF](./demo.gif)
+
 ---
 
 ## Installation
