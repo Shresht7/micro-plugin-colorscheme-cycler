@@ -127,5 +127,5 @@ function init()
     config.TryBindKey("Alt--", "command:colorscheme-cycle-prev", false)
 
     -- Register Help
-    config.AddRuntimeFile("colorscheme-cycler", config.RTHelp, "help/colorscheme-cycler.md")
+    config.AddRuntimeFile("colorschemecycler", config.RTHelp, "help/colorschemecycler.md")
 end
