@@ -125,4 +125,7 @@ function init()
     -- Default Keybindings (overwrite = false preserves any existing user bindings)
     config.TryBindKey("Alt-=", "command:colorscheme-cycle-next", false)
     config.TryBindKey("Alt--", "command:colorscheme-cycle-prev", false)
+
+    -- Register Help
+    config.AddRuntimeFile("colorscheme-cycler", config.RTHelp, "help/colorscheme-cycler.md")
 end
