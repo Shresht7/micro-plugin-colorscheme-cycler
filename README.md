@@ -1,42 +1,53 @@
-# micro plugin template
+# 🎨 `colorscheme-cycler` - micro plugin
 
-A template for a plugin for the [micro][micro-github] editor.
+A micro plugin to cycle through colorschemes
+
+---
+
+## Installation
+
+1. Clone this repository into micro's plugin folder (`~/.config/micro/plug/`)
+2. Restart micro to load the plugin
+3. Use the commands or keybindings to cycle colorschemes
+
+---
 
 ## Usage
 
-1. Use this template to quickly initialize a repository.
+### Default Keybindings
 
-2. Clone the repo and symlink it into the micro's plugins folder (`~/.config/micro/plug/`)
-
-    > `TIP`: You can clone it directly into the plugins folder.
-
-3. Find and Replace the placeholders:
-    - `colorschemecycler`
-    - `Shresht7`
-    - `micro-plugin-colorscheme-cycler`
-
-4. Start working on your plugin. Your plugin will be loaded by Micro automatically.
-
-## Development
+- <kbd>Alt</kbd>+<kbd>=</kbd> Next ColorScheme
+- <kbd>Alt</kbd>+<kbd>-</kbd> Prev ColorScheme
 
 > [!TIP]
-> When developing with VS Code, you can use the [Lua extension][Lua-Extension] and the [`micro-plugin-dev`][micro-plugin-dev] library so that you're are not developing in the dark. It helps with intellisense, auto-complete and docs.
->
-> Clone the [`micro-plugin-dev`][micro-plugin-dev] repo somewhere.
-> ```sh
-> git clone https://github.com/Shresht7/micro-plugin-dev.git ~/.config/micro/micro-plugin-dev
-> ```
-> Install and enable the [Lua Extension][Lua-Extension] in VS Code.
->
-> Then point your `Lua.workspace.library` setting in [`.vscode/settings.json`](.vscode/settings.json) to it. 
->
+> You can rebind the keys in micro's settings (`~/.config/micro/bindings.json`)
 > ```json
 > {
->   "Lua.workspace.library": [
->       "~/.config/micro/micro-plugin-dev"
->   ]
+>   "Ctrl-=": "command:colorscheme-cycle-next",
+>   "Ctrl--": "command:colorscheme-cycle-prev"
 > }
 > ```
+
+## Configuration
+
+By default, it cycles through all available colorschemes (default: `"*"`).
+
+To specify a list of schemes to cycle through in a specific order, set the `colorscheme-cycler.schemes` option in your config, like:
+```json
+{
+    "colorscheme-cycler.schemes": "gruvbox, monokai, twilight, dracula"
+}
+```
+
+## Help
+
+Use `help colorscheme-cycler` to view the built-in help for this plugin
+
+---
+
+## License
+
+[MIT](./LICENSE)
 
 ---
 
