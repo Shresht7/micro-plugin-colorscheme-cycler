@@ -11,9 +11,9 @@ A template for a plugin for the [micro][micro-github] editor.
     > `TIP`: You can clone it directly into the plugins folder.
 
 3. Find and Replace the placeholders:
-    - `__PLACEHOLDER_PLUGIN_NAME__`
-    - `__PLACEHOLDER_GITHUB_OWNER__`
-    - `__PLACEHOLDER_GITHUB_REPO__`
+    - `colorschemecycler`
+    - `Shresht7`
+    - `micro-plugin-colorscheme-cycler`
 
 4. Start working on your plugin. Your plugin will be loaded by Micro automatically.
 
