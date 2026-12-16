@@ -3,11 +3,11 @@ Output demo.gif
 Require micro
 
 Set FontSize 14
-Set Width 1000
-Set Height 620
-Set Padding 16
-Set Framerate 24
-Set WindowBar Colorful
+Set Width 1200
+Set Height 600
+Set Theme "Catppuccin Mocha"
+Set Padding 0
+Set BorderRadius 10
 
 # Enable 24-bit color so truecolor micro themes render accurately
 Env TERM "xterm-256color"
