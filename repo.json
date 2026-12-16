@@ -1,10 +1,13 @@
 {
     "Name": "colorschemecycler",
-    "Description": "A template for a micro plugin",
+    "Description": "A micro plugin to cycle through colorschemes",
     "Website": "https://github.com/Shresht7/micro-plugin-colorscheme-cycler",
     "Tags": [
-        "template",
-        "tools"
+        "color",
+        "colorscheme",
+        "theme",
+        "switcher",
+        "cycler"
     ],
     "Versions": [
         {
