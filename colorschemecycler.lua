@@ -89,7 +89,7 @@ local function cycle(delta)
         return
     end
 
-    micro.InfoBar():Message(string.format("ColorScheme: %s (%d/%d)", target, nextIdx, #schemes))
+    micro.InfoBar():Message(string.format("colorscheme [%d/%d]: %s", nextIdx, #schemes, target))
 end
 
 
