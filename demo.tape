@@ -13,12 +13,13 @@ Set BorderRadius 10
 Env TERM "xterm-256color"
 Env COLORTERM "truecolor"
 
-# Launch micro off-camera so the GIF starts directly inside the editor
+# Hide while Setup
 Hide
+
+# Launch micro off-camera so the GIF starts directly inside the editor
 Type "micro colorschemecycler.lua"
 Enter
 Sleep 1.5s
-Show
 
 # Rebind next/prev to VHS-friendly Ctrl chords
 Ctrl+R
@@ -31,6 +32,8 @@ Ctrl+R
 Sleep 100ms
 Escape
 Sleep 300ms
+
+# Setup Complete
 Show
 
 # Pause on the starting theme
